@@ -1,4 +1,4 @@
-# thehost-scripts
+# client-thehost-scripts
 
 Scripts front de thehost.place, servis par jsDelivr depuis ce dépôt.
 
@@ -10,8 +10,8 @@ Scripts front de thehost.place, servis par jsDelivr depuis ce dépôt.
 ## Balises Webflow (Site settings → Custom code → Footer)
 
 ```html
-<script defer src="https://cdn.jsdelivr.net/gh/nocode-factory/thehost-scripts@vX.Y.Z/src/searchbar.min.js" data-mapbox-token="pk.…"></script>
-<script defer src="https://cdn.jsdelivr.net/gh/nocode-factory/thehost-scripts@vX.Y.Z/src/map.min.js" data-mapbox-token="pk.…"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/nocode-factory/client-thehost-scripts@vX.Y.Z/src/searchbar.min.js" data-mapbox-token="pk.…"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/nocode-factory/client-thehost-scripts@vX.Y.Z/src/map.min.js" data-mapbox-token="pk.…"></script>
 ```
 
 Le token Mapbox public (`pk.`) est passé par `data-mapbox-token` et n'est pas versionné. Le restreindre à `thehost.place` et `*.webflow.io` dans le dashboard Mapbox (URL restrictions).
