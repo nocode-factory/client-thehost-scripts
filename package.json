@@ -1,0 +1,18 @@
+{
+  "name": "client-thehost-scripts",
+  "private": true,
+  "description": "Scripts front thehost.place (searchbar, carte) servis via jsDelivr",
+  "type": "module",
+  "scripts": {
+    "check": "npm run check:syntax && npm run check:instructions",
+    "check:syntax": "for f in src/*.js; do node --check \"$f\" || exit 1; done",
+    "check:instructions": "node scripts/check-instructions.mjs",
+    "verify:live": "node scripts/verify-live.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "24.1.3"
+  }
+}

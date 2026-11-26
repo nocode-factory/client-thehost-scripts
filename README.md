@@ -1,31 +1,25 @@
 # client-thehost-scripts
 
-Scripts front de thehost.place, servis par jsDelivr depuis ce dépôt.
+Scripts front de thehost.place, servis par jsDelivr depuis ce dépôt public.
 
 | Fichier | Rôle |
 |---|---|
-| `src/searchbar.js` | Barre de recherche + filtres (charge aussi les pages 2, 3… de la Collection List paginée de /nos-adresses) |
+| `src/searchbar.js` | Barre de recherche et filtres ; charge les pages paginées de la liste des biens |
 | `src/map.js` | Carte Mapbox |
 
-## Balises Webflow (Site settings → Custom code → Footer)
+Chargés dans le head de page (Page settings > Custom code > Inside head) de la
+home et de `/nos-adresses` :
 
 ```html
 <script defer src="https://cdn.jsdelivr.net/gh/nocode-factory/client-thehost-scripts@vX.Y.Z/src/searchbar.min.js" data-mapbox-token="pk.…"></script>
 <script defer src="https://cdn.jsdelivr.net/gh/nocode-factory/client-thehost-scripts@vX.Y.Z/src/map.min.js" data-mapbox-token="pk.…"></script>
 ```
 
-Le token Mapbox public (`pk.`) est passé par `data-mapbox-token` et n'est pas versionné. Le restreindre à `thehost.place` et `*.webflow.io` dans le dashboard Mapbox (URL restrictions).
+| Commande | Rôle |
+|---|---|
+| `npm ci` | installer les outils de contrôle |
+| `npm run check` | syntaxe des scripts et instructions Claude Code |
+| `npm run verify:live` | vérifier le site en ligne |
 
-`.min.js` est minifié automatiquement par jsDelivr. Ne jamais utiliser `@main` ou `@latest` en production.
-
-## Publier une nouvelle version
-
-1. Modifier `src/*.js`, commit, push.
-2. `git tag vX.Y.Z && git push --tags`
-3. Dans Webflow, remplacer le numéro de version dans les 2 balises, puis publier.
-
-Retour arrière : remettre l'ancien tag dans Webflow et publier.
-
-## Tester avant la prod
-
-Mettre l'URL avec le SHA du commit (`@<sha>`) sur le domaine `.webflow.io` uniquement.
+Publier une version : `.claude/skills/release/SKILL.md`. Contrat avec Webflow :
+`.claude/rules/webflow-contract.md`. Historique : `docs/journal.md`.
