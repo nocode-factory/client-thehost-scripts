@@ -160,11 +160,18 @@
         personnesEl.style.display = "";
       } else personnesEl.style.display = "none";
     }
-    var link = root.querySelector(".button-line-unfill") || root.querySelector("a[href]");
-    if (link && card.href) {
-      link.setAttribute("href", card.href);
-      link.setAttribute("target", "_blank");
-      link.setAttribute("rel", "noopener noreferrer");
+        // [MODIF v1.1.1] Lien vers la fiche : bouton "Découvrir" + tout élément [data-popup-link] (ex. image)
+    var links = root.querySelectorAll(".button-line-unfill, [data-popup-link]");
+    if (!links.length) {
+      var fallbackLink = root.querySelector("a[href]");
+      links = fallbackLink ? [ fallbackLink ] : [];
+    }
+    if (card.href) {
+      Array.prototype.forEach.call(links, function(link) {
+        link.setAttribute("href", card.href);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
     }
   }
   function fillPopupClone(template, card) {
